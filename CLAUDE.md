@@ -34,11 +34,11 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 **Ramas**
 - `main` → publicado.
 - `diseno-backstage` → diseño Backstage + avatares + `disenos/` (imágenes ChatGPT con prompt) + `_preparacion/` (scripts y SQL).
-- `portada-concierto-quiz` → 2026.11.26-a (portada con cartel del día + botón QUIZ; incluye Backstage).
+- `portada-concierto-quiz` → 2026.11.26-a (portada con cartel del día + botón QUIZ). **Ya unida en `diseno-backstage` (2026.11.29-a)**; esta rama queda obsoleta.
 - `quiz-maqueta` → `maquetas/quiz.html` (maqueta, no es la app).
 - `prueba-permiso` → resto de prueba, borrar (lo hace Javi).
 
-**Conector Supabase**: desde el 31-oct no ve el proyecto LA BURBUJA (solo carnet-quinta-de-tui, HASHTAG_5A, a-quinta-calendarios). Hay que reconectarlo eligiendo la organización de LA BURBUJA, o ejecutar el SQL a mano en el editor.
+**Conector Supabase**: reconectado el 29-nov; ve el proyecto LA BURBUJA (`nebbbnqemzzaogonnuyz`).
 
 ## Diseño
 - **Paleta**: negro noche `#0b0a09` (halo cálido dorado arriba), oro `#c7a84d`, oro claro `#f6e7b0`, oro sombra `#7d5f17`, marfil `#fffdf8` (tarjetas), tinta `#1d1606`.
@@ -56,7 +56,7 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 | Tap the Beat | `tap-the-beat-chatgpt` |
 | Escape Room / Tesoro | `escape-room-halloween-chatgpt` |
 | Menú propietario | `menu-propietario-v2-chatgpt` |
-| Barman Exprés | **Sin confirmar**: Javi eligió `v4-canva`; recomendación `barman-expres-v4-chatgpt` (Canva tiene los dos grifos con chapa amarilla y solo existe en 112×199) |
+| Barman Exprés | `barman-expres-v4-chatgpt` (confirmado por Javi el 29-nov) |
 | La cola | Sin elegir (única propuesta `la-cola-chatgpt`) |
 
 Combinación propuesta (pendiente de objeción): fondo negro con burbujas/destellos de la opción 2 + pantallas Backstage (tarjetas marfil, muñecos) encima.
@@ -112,14 +112,14 @@ Quiz presencial con liga por equipos; lo organiza Felipe y lo lleva Óscar con s
 
 ## Pendientes (por prioridad)
 **Bloqueos**
-1. Reconectar Supabase con la organización de LA BURBUJA (Javi), o SQL a mano.
+1. ~~Reconectar Supabase~~ (hecho 29-nov).
 2. Datos del responsable para la política (razón social, NIF/CIF, domicilio, email) → Javi a Felipe. Luego: regenerar PDF, subirlo, `CONSENT_REQUIRED=true`, decidir sesiones previas sin aceptación; añadir avatares, equipos, clasificación y consentimiento de marketing. Recomendado revisión por gestoría/abogado.
 3. Óscar: enlace de su app, usuario de prueba, API (o enlace con nombre del equipo), exportación de resultados, si puede mostrar solo opciones con tiempo límite.
 4. Felipe y Óscar: opinión sobre maqueta y bonus; fechas de jornadas y premio de la liga.
 
 **Diseño**
-5. Confirmar Barman (Canva vs ChatGPT v4) y elegir/pedir La cola.
-6. Aplicar los diseños elegidos en `diseno-backstage`; rediseñar la cola de fans de la portada.
+5. Barman confirmado (ChatGPT v4). Falta elegir/pedir La cola.
+6. Aplicar los diseños elegidos en `diseno-backstage` (en curso: estilo v2 + cupón hechos el 29-nov; el cupón conserva la imagen real del pasaporte con sus premios, solo cambia marco, sellos de lacre «LB», progreso y QR); rediseñar la cola de fans de la portada.
 7. Publicar Backstage y portada concierto/QUIZ cuando Javi lo apruebe.
 
 **BD y pruebas**
