@@ -2087,3 +2087,21 @@ revoke execute on function public.avatar_int(jsonb, text, int), public.avatar_co
 grant execute on function public.avatar_int(jsonb, text, int), public.avatar_col(jsonb, text, text[], text),
                           public.avatar_clean(jsonb), public.my_avatar(), public.set_my_avatar(jsonb),
                           public.game_avatars(), public.fans_queue(), public.restore_avatars(jsonb) to authenticated;
+
+-- Interruptores de funciones del pasaporte (2026.11.29-b). Clave ausente = encendida.
+alter table public.settings add column if not exists features jsonb not null default '{}'::jsonb;
+create or replace function public.set_features(p_features jsonb)
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare v jsonb := '{}'::jsonb; k text;
+begin
+  if not is_owner() then raise exception 'forbidden'; end if;
+  if p_features is null or jsonb_typeof(p_features) <> 'object' then raise exception 'bad_features'; end if;
+  foreach k in array array['coupon','games','queue','concerts'] loop
+    if p_features ? k then v := v || jsonb_build_object(k, coalesce((p_features->>k)::boolean, true)); end if;
+  end loop;
+  update settings set features = v where id = 1;
+  insert into audit_log (actor, action, detail) values (auth.uid(), 'features', v);
+  return v;
+end $$;
+revoke all on function public.set_features(jsonb) from public, anon;
+grant execute on function public.set_features(jsonb) to authenticated;
