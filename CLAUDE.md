@@ -27,12 +27,15 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 | Archivos app | `index.html` + `config.js` + manifiestos + `sw.js` + 4 iconos (+ `politica-privacidad.pdf` cuando exista) |
 | BD | `supabase_setup.sql` idempotente (se puede ejecutar entero varias veces sin borrar datos) |
 | Almacenamiento | bucket `assets` (imágenes, MP3 ≤ 5 MB, JSON de config en `assets/games/`) |
-| Última versión publicada | 2026.10.26-a (escape room de Halloween) |
+| Última versión publicada | 2026.11.29-b (portada con QUIZ + interruptores ENCENDER / APAGAR), publicada el 29-nov |
 
 `sw.js` pide siempre la página al servidor.
 
+**Interruptores (ENCENDER / APAGAR en el panel)**: `settings.features` (jsonb; clave ausente = encendida) con `coupon`, `games`, `queue`, `concerts`; RPC `set_features` (solo propietario). Portada y botón QUIZ siempre visibles. **Desde el 29-nov: cupón, juegos y cola APAGADOS** para el quiz del 4-dic.
+
 **Ramas**
 - `main` → publicado.
+- `lanzamiento-quiz` → lo publicado el 29-nov (ya en `main`).
 - `diseno-backstage` → diseño Backstage + avatares + `disenos/` (imágenes ChatGPT con prompt) + `_preparacion/` (scripts y SQL).
 - `portada-concierto-quiz` → 2026.11.26-a (portada con cartel del día + botón QUIZ). **Ya unida en `diseno-backstage` (2026.11.29-a)**; esta rama queda obsoleta.
 - `quiz-maqueta` → `maquetas/quiz.html` (maqueta, no es la app).
@@ -120,7 +123,8 @@ Quiz presencial con liga por equipos; lo organiza Felipe y lo lleva Óscar con s
 **Diseño**
 5. Barman confirmado (ChatGPT v4). Falta elegir/pedir La cola.
 6. Aplicar los diseños elegidos en `diseno-backstage` (en curso: estilo v2 + cupón hechos el 29-nov; el cupón conserva la imagen real del pasaporte con sus premios, solo cambia marco, sellos de lacre «LB», progreso y QR); rediseñar la cola de fans de la portada.
-7. Publicar Backstage y portada concierto/QUIZ cuando Javi lo apruebe.
+7. Portada concierto/QUIZ publicada (29-nov). Falta publicar Backstage + diseño v2 + avatares (`diseno-backstage`, ya incluye los interruptores) cuando Javi lo apruebe.
+7b. Para el 4-dic: enlace de la app de Óscar y día/hora en JUEGOS → «QUIZ · DÍAS Y HORA DE INICIO» (primera prueba real de `quiz-days.json`).
 
 **BD y pruebas**
 8. Ejecutar `_preparacion/avatares.sql`.
