@@ -462,6 +462,18 @@ body.thNew{font-family:Montserrat,Arial,sans-serif}
  background:linear-gradient(180deg,#5a420f,#2a1f08);box-shadow:0 0 0 2px #7d5f17,0 0 18px rgba(246,200,77,.35),inset 0 2px 0 rgba(255,240,190,.4)}
 :where(body.thNew) .bm.v4 .bmDrink{padding:8px 2px 6px;border-radius:12px}
 :where(body.thNew) .bm.v4 .bmDrink small{font-size:14px;font-family:var(--disp);letter-spacing:.6px}
+/* Tap the Beat · escenario con pared de ladrillo, focos, logo, vinilo y cartel */
+:where(body.thNew) .btBand{height:200px;border:2px solid #c7a84d;
+ background:radial-gradient(30% 60% at 22% 0%,rgba(255,214,120,.45),transparent 70%),radial-gradient(30% 60% at 78% 0%,rgba(255,214,120,.45),transparent 70%),radial-gradient(26% 50% at 50% 0%,rgba(255,214,120,.35),transparent 70%),
+ linear-gradient(180deg,transparent 0 80%,#5b3a20 80% 83%,#2e1d0f 83%),
+ repeating-linear-gradient(0deg,#3a2a30 0 2px,transparent 2px 18px),repeating-linear-gradient(90deg,#3a2a30 0 2px,transparent 2px 36px),linear-gradient(180deg,#2a2030,#1c1520)}
+:where(body.thNew) .btBand b{display:none}
+:where(body.thNew) .btLogo{position:absolute;top:8px;left:50%;width:62px;height:62px;margin-left:-31px;border-radius:50%;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#1d1606 60%,#0b0a09);border:2px solid #c7a84d;box-shadow:0 0 14px rgba(246,200,77,.45);font:italic 700 14px/.95 Georgia,serif;color:#f6e7b0;text-align:center}
+:where(body.thNew) .btLogo i{font-style:normal;font-size:9px;color:#c7a84d;margin-top:2px}
+:where(body.thNew) .btVinyl{position:absolute;top:22px;left:12px;width:42px;height:52px;border:2px solid #7d5f17;background:radial-gradient(circle at 50% 50%,#c7a84d 0 4px,#111 5px 12px,#222 13px 14px,#111 15px 19px,#2a2a2a 20px),#1a1a1a;box-shadow:0 4px 8px rgba(0,0,0,.6)}
+:where(body.thNew) .btPoster{position:absolute;top:20px;right:12px;width:40px;padding:6px 0;border:2px solid #7d5f17;background:#e9dcb8;color:#1d1606;font:400 13px/1 var(--disp);text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.6);transform:rotate(3deg)}
+:where(body.thNew) .btBand .cust{height:124px;z-index:2;margin-bottom:8px}
 /* Chips de estado */
 :where(body.thNew) .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font:400 15px/1.3 var(--disp);letter-spacing:.8px;
  border:2px solid #7d5f17;background:linear-gradient(180deg,#fff4c9,#e2c06a 50%,#c7a84d);color:#1d1606;box-shadow:0 3px 0 #6b4f12}
@@ -1519,7 +1531,7 @@ function pluck(g,l){if(!ACTX||!sndOn()||!g.mix)return;var f=[196,247,294,330,392
 function btGeo(g){var W=g.W,H=g.H,nl=g.nl;function hw(y){return W*(.13+.30*Math.max(0,Math.min(1.1,y/H)))}
  return{ty:H*.84,top:H*.05,hw:hw,lx:function(l,y){return W/2+(l-(nl-1)/2)*(2*hw(y)/nl)*.84}}}
 /* La banda tocando en el escenario (diseño backstage): músicos de «Personajes» (grupo Músico) y, si faltan, inventados */
-function btBand(g){if(THEME!=='new')return '';var r=seedRand('banda'+(g.o.game_id||'')),m=(g.chars||[]).filter(function(c){return c.grp==='musician'}).slice(0,3),ins=['guitar','mic','drums'],h='<div class="btBand"><b>★ EN DIRECTO ★</b>';
+function btBand(g){if(THEME!=='new')return '';var r=seedRand('banda'+(g.o.game_id||'')),m=(g.chars||[]).filter(function(c){return c.grp==='musician'}).slice(0,3),ins=['guitar','mic','drums'],h='<div class="btBand"><span class="btLogo" aria-hidden="true">La<br>Burbuja<i>★</i></span><span class="btVinyl" aria-hidden="true"></span><span class="btPoster" aria-hidden="true">ROCK<br>&amp;<br>ROLL</span><b>★ EN DIRECTO ★</b>';
  for(var i=0;i<3;i++)h+=charSvg(m[i]?m[i].spec:chRandom(r),{inst:ins[i]});return h+'</div>'}
 function btLaneAt(x){var g=PG,G=btGeo(g),best=0,bd=1e9;for(var l=0;l<g.nl;l++){var d=Math.abs(G.lx(l,G.ty)-x);if(d<bd){bd=d;best=l}}return best}
 /* Público a contraluz (se dibuja una vez, difuminado) */
