@@ -441,6 +441,27 @@ body.thNew{font-family:Montserrat,Arial,sans-serif}
 :where(body.thNew) #gameBtns>button.secondary{grid-column:auto;font-size:17px;padding-left:6px;padding-right:6px;color:#2a1d04;text-shadow:0 1px 0 rgba(255,255,255,.55);border:2px solid #7d5f17;
  background:linear-gradient(180deg,#fff4c9 0%,#ecd07a 22%,#c7a84d 58%,#a8801f 100%);
  box-shadow:0 0 0 2px #e9c968 inset,0 6px 0 #6b4f12,0 11px 18px rgba(0,0,0,.5),inset 0 3px 0 rgba(255,255,255,.7)}
+/* Barman Exprés · escena v4 */
+:where(body.thNew) .bmScene.v4{background:#0b1236}
+:where(body.thNew) .bmScene.v4 .bmBack,:where(body.thNew) .bmScene.v4 .bmFront{position:absolute;inset:0;width:100%;height:100%}
+:where(body.thNew) .bmScene.v4 .bmFront{z-index:2;pointer-events:none}
+:where(body.thNew) .bmScene.v4 .bmBar{z-index:1;padding:0 23% 0 11%;gap:0;bottom:44px;height:270px}
+:where(body.thNew) .bmScene.v4 .bmSlot .cust{width:118%;max-width:150px;margin:0 -9%}
+:where(body.thNew) .bmScene.v4 .bmTaps{position:absolute;right:4%;bottom:44px;width:21%;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}
+:where(body.thNew) .bmScene.v4 .bmCounter{height:48px;background:linear-gradient(180deg,#f3d29b 0%,#d9ac6a 18%,#b9854a 60%,#8a5d2e 100%)}
+:where(body.thNew) .bmScene.v4 .bmBoard{top:46px;left:34%;right:auto;width:32%;min-height:0;font-size:11px;padding:4px;border-width:4px;z-index:3}
+:where(body.thNew) .bm.v4 .bmHud{position:absolute;top:8px;left:10px;right:10px}
+:where(body.thNew) .bmRt{display:flex;gap:6px;align-items:center}
+:where(body.thNew) .bm.v4 .bmLives .lg{width:24px;height:32px}
+:where(body.thNew) .bm.v4 .bmTime:before{content:"⏱ "}
+:where(body.thNew) .bm.v4 .bmPts{font:400 15px/1.2 var(--disp);letter-spacing:.6px}
+:where(body.thNew) .bm.v4 .bmPts b{font-size:22px}
+:where(body.thNew) .bmFridge{height:58px;margin:0 6px;border-left:3px solid #2a2a2a;border-right:3px solid #2a2a2a;background:#141414;line-height:0}
+:where(body.thNew) .bmFridge svg{width:100%;height:100%}
+:where(body.thNew) .bm.v4 .bmTray{grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;margin-top:0;padding:8px;border-radius:16px;border:3px solid #c7a84d;
+ background:linear-gradient(180deg,#5a420f,#2a1f08);box-shadow:0 0 0 2px #7d5f17,0 0 18px rgba(246,200,77,.35),inset 0 2px 0 rgba(255,240,190,.4)}
+:where(body.thNew) .bm.v4 .bmDrink{padding:8px 2px 6px;border-radius:12px}
+:where(body.thNew) .bm.v4 .bmDrink small{font-size:14px;font-family:var(--disp);letter-spacing:.6px}
 /* Chips de estado */
 :where(body.thNew) .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font:400 15px/1.3 var(--disp);letter-spacing:.8px;
  border:2px solid #7d5f17;background:linear-gradient(180deg,#fff4c9,#e2c06a 50%,#c7a84d);color:#1d1606;box-shadow:0 3px 0 #6b4f12}
@@ -1638,14 +1659,41 @@ function bottlesSvg(r){var cols=['rgba(214,150,40,.88)','rgba(60,140,70,.82)','r
 function glassSvg(){return '<svg viewBox="0 0 20 26" class="lg" aria-hidden="true"><path d="M3 2h14l-2 22H5Z" fill="rgba(255,255,255,.1)" stroke="#f6e7b0" stroke-width="1.3"/><path class="beer" d="M4.1 8h11.8l-1.45 15.2H5.55Z" fill="#f2b632"/><path class="foam" d="M3.4 4h13.2l-.35 4H3.75Z" fill="#fff6dc"/></svg>'}
 function bmStart(){var g=PG,cf=g.o.config,P=BM_DIFF[cf.difficulty]||BM_DIFF.medium,rnd=seedRand('barra'+(g.o.game_id||''));g.P=P;g.drinks=cf.drinks||[];g.lives=3;g.score=0;g.served=0;g.slots=[null,null,null];g.t0=performance.now();g.next=.8;g.sel=null;g.rush=0;g.crnd=seedRand(Date.now());g.chars=g.chars||[];g.onBar={};g.dur=+cf.duration||0;g.rushAt=g.dur?[0,g.dur*.35,g.dur*.7,g.dur*.9]:BM_RUSH;
  var off=(cf.offers||[]).filter(function(x){return x});
- var bg=SET&&SET.bar_bg_path;var h='<div class="bm"><div class="bmScene'+(bg?' photo':'')+'" id="bmScene"'+(bg?' style="background-image:url(\''+esc(pub(bg))+'\')"':'')+'><div class="bmWall"><div class="bmNeon">La Burbuja</div><div class="bmShelf s1">'+bottlesSvg(rnd)+'</div><div class="bmShelf s2">'+bottlesSvg(rnd)+'</div></div>'+
-  bmTenderHtml(g,rnd)+'<div class="bmBoard" id="bmOffer">'+(off.length?esc(off[0]):'Barra abierta')+'</div>'+
-  '<div class="bmHud"><span class="bmLives" id="bmLives">'+glassSvg()+glassSvg()+glassSvg()+'</span>'+(g.dur?'<span class="bmTime" id="bmTime">'+bmClock(g.dur)+'</span>':'')+'<span class="bmPts"><b id="bmScore">0</b> pts</span></div><div class="bmBar" id="bmBar">';
+ var bg=SET&&SET.bar_bg_path,v4=THEME==='new'&&!bg;g.v4=v4;var h='<div class="bm'+(v4?' v4':'')+'"><div class="bmScene'+(bg?' photo':'')+(v4?' v4':'')+'" id="bmScene"'+(bg?' style="background-image:url(\''+esc(pub(bg))+'\')"':'')+'>'+(v4?bmV4Back():'<div class="bmWall"><div class="bmNeon">La Burbuja</div><div class="bmShelf s1">'+bottlesSvg(rnd)+'</div><div class="bmShelf s2">'+bottlesSvg(rnd)+'</div></div>')+
+  (v4?(g.tenderId=null,''):bmTenderHtml(g,rnd))+(v4?bmV4Front():'')+'<div class="bmBoard" id="bmOffer">'+(off.length?esc(off[0]):'Barra abierta')+'</div>'+
+  '<div class="bmHud"><span class="bmLives" id="bmLives">'+glassSvg()+glassSvg()+glassSvg()+'</span>'+'<span class="bmRt">'+(g.dur?'<span class="bmTime" id="bmTime">'+bmClock(g.dur)+'</span>':'')+'<span class="bmPts"><b id="bmScore">0</b> pts</span></span></div><div class="bmBar" id="bmBar">';
  for(var i=0;i<3;i++)h+='<div class="bmSlot" data-s="'+i+'"></div>';
- h+='</div><div class="bmCounter"><i></i></div><div class="bmRush" id="bmRush"></div></div><div class="bmTray" id="bmTray">';
+ h+='</div><div class="bmCounter"><i></i></div>'+(v4?bmV4Taps():'')+'<div class="bmRush" id="bmRush"></div></div>'+(v4?'<div class="bmFridge" aria-hidden="true">'+bmV4Fridge()+'</div>':'')+'<div class="bmTray" id="bmTray">';
  g.drinks.forEach(function(d,i){h+='<div class="bmDrink" data-d="'+i+'"><div class="bmIc">'+drinkIcon(d)+'</div><small>'+esc(d.name)+'</small></div>'});
  $('plArea').innerHTML=h+'</div></div><p class="btHint">Arrastra la bebida hasta el cliente (o toca la bebida y luego al cliente).</p>';
  $('plInfo').textContent='';g.offers=off;g.offerI=0;bmBind();bmLoop()}
+/* ---- Barman Exprés · escena v4 (tema Backstage): escenario azul con banda y público, cabina roja, pórtico negro con copas colgadas, grifos y nevera ---- */
+function bmV4Back(){var band='',crowd='',i,x;
+ for(i=0;i<5;i++){x=40+i*56;band+='<rect x="'+(x+2)+'" y="'+(i%2?92:88)+'" width="4" height="28" fill="#ffd36b" opacity=".35"/>'}
+ for(i=0;i<16;i++){x=8+i*25+(i%3)*3;crowd+='<circle cx="'+x+'" cy="'+(238+(i%2)*6)+'" r="11"/><rect x="'+(x-12)+'" y="'+(246+(i%2)*6)+'" width="24" height="40" rx="9"/>'+(i%4===1?'<path d="M'+(x+8)+' 236l8-26" stroke="#070b22" stroke-width="5" stroke-linecap="round"/>':'')+(i%5===3?'<path d="M'+(x-8)+' 236l-7-24" stroke="#070b22" stroke-width="5" stroke-linecap="round"/>':'')}
+ return '<svg class="bmBack" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="v4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1440"/><stop offset=".55" stop-color="#1b3aa8"/><stop offset="1" stop-color="#0b1236"/></linearGradient>'+
+  '<pattern id="v4l" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V22M0 0H22" stroke="#6f8cff" stroke-width="1.4" opacity=".55"/></pattern>'+
+  '<linearGradient id="v4s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></linearGradient></defs>'+
+  '<rect width="400" height="420" fill="url(#v4b)"/><rect x="70" y="40" width="270" height="190" fill="url(#v4l)"/>'+
+  '<path d="M120 0h16l26 150h-68zM196 0h16l22 150h-60zM272 0h16l30 150h-74z" fill="url(#v4s)"/>'+
+  '<g fill="#070b22"><circle cx="150" cy="150" r="10"/><path d="M138 162h24l6 54h-36z"/><path d="M160 178l22 10" stroke="#070b22" stroke-width="6"/>'+
+  '<circle cx="205" cy="140" r="11"/><path d="M192 154h26l6 62h-38z"/><rect x="222" y="168" width="3" height="48"/>'+
+  '<circle cx="262" cy="154" r="10"/><path d="M250 166h24l5 50h-34z"/><ellipse cx="252" cy="206" rx="20" ry="10"/><path d="M244 190l-14 24" stroke="#070b22" stroke-width="6"/></g>'+
+  '<rect x="60" y="214" width="290" height="8" fill="#0d1a55"/><g fill="#070b22">'+crowd+'</g>'+
+  '<g class="v4booth"><rect x="6" y="40" width="66" height="320" rx="10" fill="#c8211f"/><rect x="6" y="40" width="66" height="320" rx="10" fill="none" stroke="#7d0f0e" stroke-width="3"/>'+
+  '<rect x="11" y="62" width="56" height="16" fill="#fff6e6"/><text x="39" y="74" text-anchor="middle" font-family="Georgia,serif" font-size="8.5" font-weight="700" fill="#7d0f0e">TELEPHONE</text>'+
+  '<path d="M31 44l4 8 4-6 4 6 4-8 0 10h-16z" fill="#ffcf4a"/>'+
+  (function(){var w='';for(var r=0;r<7;r++)for(var c=0;c<3;c++)w+='<rect x="'+(14+c*18)+'" y="'+(102+r*30)+'" width="15" height="26" rx="2" fill="#e8564f" stroke="#9e1715" stroke-width="2"/>';return w})()+'</g></svg>'}
+function bmV4Front(){var gl='',i,xs=[96,124,152,248,276,304,332];
+ for(i=0;i<xs.length;i++)gl+='<g transform="translate('+xs[i]+' 101)"><rect x="-1" y="0" width="2" height="6" fill="#cfd8ff"/><path d="M-11 6h22l-3 12c-2 6-14 6-16 0z" fill="rgba(220,235,255,.45)" stroke="#e9f1ff" stroke-width="1.6"/><path d="M0 22v8" stroke="#e9f1ff" stroke-width="1.6"/></g>';
+ return '<svg class="bmFront" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"><rect x="40" y="84" width="352" height="18" fill="#111"/><rect x="40" y="84" width="352" height="3" fill="#3a3a3a"/>'+
+  '<rect x="50" y="100" width="6" height="270" fill="#0d0d0d"/><rect x="376" y="100" width="6" height="270" fill="#0d0d0d"/>'+gl+'</svg>'}
+function bmV4Taps(){function tap(x,yel){return '<g transform="translate('+x+' 0)"><rect x="-14" y="98" width="28" height="8" rx="2" fill="#2a2a2a"/><rect x="-6" y="34" width="12" height="66" rx="5" fill="#d9dfe6" stroke="#8a96a3" stroke-width="1.5"/><circle cx="0" cy="58" r="2.4" fill="#8a96a3"/><circle cx="0" cy="78" r="2.4" fill="#8a96a3"/>'+
+  '<rect x="-4" y="6" width="8" height="30" rx="3" fill="#1a1a1a"/><circle cx="0" cy="20" r="15" fill="'+(yel?'#f2c21a':'#121212')+'" stroke="#c7a84d" stroke-width="3"/>'+(yel?'<circle cx="0" cy="20" r="8" fill="none" stroke="#b08608" stroke-width="2.5"/>':'')+'</g>'}
+ return '<svg class="bmTaps" viewBox="0 0 90 108" aria-hidden="true">'+tap(24,false)+tap(66,true)+'</svg>'}
+function bmV4Fridge(){var b='',cols=['#6b8f3a','#b88a2a','#2f5bb5','#7a2b1e','#3f6b6b','#b08608','#28407a','#5b7a2f','#8a2b2b','#7a3b1e'];
+ for(var i=0;i<10;i++){var x=14+i*37;b+='<g transform="translate('+x+' 14)"><rect x="6" y="0" width="7" height="14" rx="2" fill="'+cols[i]+'"/><rect x="0" y="12" width="19" height="40" rx="5" fill="'+cols[i]+'"/><rect x="3" y="26" width="13" height="12" fill="#f3e7c9" opacity=".8"/></g>'}
+ return '<svg viewBox="0 0 400 70" preserveAspectRatio="none"><rect width="400" height="70" fill="#141414"/><rect x="8" y="6" width="384" height="58" fill="#dcefff" opacity=".18"/>'+b+'<path d="M140 6v58M270 6v58" stroke="#9aa8b5" stroke-width="2" opacity=".5"/></svg>'}
 function bmTenderHtml(g,rnd){g.tenderId=null;if(THEME!=='new')return '';var t=(g.chars||[]).filter(function(c){return c.grp==='staff'})[0];g.tenderId=t?t.id:null;
  return '<div class="bmTender">'+charSvg(t?t.spec:{skin:'#e0ac69',hair:1,hairC:'#2b1d14',beard:2,glasses:2,shirt:'#1d1d1d'},{apron:true,shaker:true,noLegs:true})+(t?'<div class="bmTag">'+esc(t.name)+'</div>':'')+'</div>'}
 function bmNow(){return(performance.now()-PG.t0)/1000}
