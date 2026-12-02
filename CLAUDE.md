@@ -59,7 +59,7 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 | Tap the Beat | `tap-the-beat-chatgpt` |
 | Escape Room / Tesoro | `escape-room-halloween-chatgpt` |
 | Menú propietario | `menu-propietario-v2-chatgpt` |
-| Barman Exprés | `barman-expres-v4-chatgpt` (confirmado por Javi el 29-nov) |
+| Barman Exprés | `barman-expres-v4-chatgpt` (aplicado; Javi lo confirmará, 2-dic) |
 | La cola | Sin elegir (única propuesta `la-cola-chatgpt`) |
 
 Combinación propuesta (pendiente de objeción): fondo negro con burbujas/destellos de la opción 2 + pantallas Backstage (tarjetas marfil, muñecos) encima.
@@ -122,7 +122,7 @@ Quiz presencial con liga por equipos; lo organiza Felipe y lo lleva Óscar con s
 
 **Diseño**
 5. Barman confirmado (ChatGPT v4). Falta elegir/pedir La cola.
-6. Aplicar los diseños elegidos en `diseno-backstage` (en curso: estilo v2 + cupón hechos el 29-nov; el cupón conserva la imagen real del pasaporte con sus premios, solo cambia marco, sellos de lacre «LB», progreso y QR); rediseñar la cola de fans de la portada.
+6. Diseños elegidos aplicados en `diseno-backstage` (2026.12.02-a): estilo v2, cupón, Barman v4, Tap the Beat, Escape Room, Sello Sorpresa (lámina de oro rascada) y menú del propietario v2 (marquesina, datos del día, ESCANEAR Y SELLAR, baldosas con iconos dorados, «Juego en marcha»). Javi dijo el 2-dic que aún confirmará Barman y elegirá La cola. **Falta ejecutar `_preparacion/owner_stats.sql` en Supabase** (sin él, los datos del menú salen «–» y no aparece «Juego en marcha»).
 7. Portada concierto/QUIZ publicada (29-nov). Falta publicar Backstage + diseño v2 + avatares (`diseno-backstage`, ya incluye los interruptores) cuando Javi lo apruebe.
 7b. Para el 4-dic: enlace de la app de Óscar y día/hora en JUEGOS → «QUIZ · DÍAS Y HORA DE INICIO» (primera prueba real de `quiz-days.json`).
 
