@@ -122,7 +122,7 @@ Quiz presencial con liga por equipos; lo organiza Felipe y lo lleva Óscar con s
 
 **Diseño**
 5. Barman confirmado (ChatGPT v4). Falta elegir/pedir La cola.
-6. Diseños elegidos aplicados en `diseno-backstage` (2026.12.02-a): estilo v2, cupón, Barman v4, Tap the Beat, Escape Room, Sello Sorpresa (lámina de oro rascada) y menú del propietario v2 (marquesina, datos del día, ESCANEAR Y SELLAR, baldosas con iconos dorados, «Juego en marcha»). Javi dijo el 2-dic que aún confirmará Barman y elegirá La cola. **Falta ejecutar `_preparacion/owner_stats.sql` en Supabase** (sin él, los datos del menú salen «–» y no aparece «Juego en marcha»).
+6. Diseños elegidos aplicados en `diseno-backstage` (2026.12.02-a): estilo v2, cupón, Barman v4, Tap the Beat, Escape Room, Sello Sorpresa (lámina de oro rascada) y menú del propietario v2 (marquesina, datos del día, ESCANEAR Y SELLAR, baldosas con iconos dorados, «Juego en marcha»). Javi dijo el 2-dic que aún confirmará Barman y elegirá La cola. `owner_stats` creada en Supabase el 2-dic (migración `owner_stats_menu_v2`).
 7. Portada concierto/QUIZ publicada (29-nov). Falta publicar Backstage + diseño v2 + avatares (`diseno-backstage`, ya incluye los interruptores) cuando Javi lo apruebe.
 7b. Para el 4-dic: enlace de la app de Óscar y día/hora en JUEGOS → «QUIZ · DÍAS Y HORA DE INICIO» (primera prueba real de `quiz-days.json`).
 
