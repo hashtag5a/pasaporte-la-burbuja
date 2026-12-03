@@ -27,7 +27,7 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 | Archivos app | `index.html` + `config.js` + manifiestos + `sw.js` + 4 iconos (+ `politica-privacidad.pdf` cuando exista) |
 | BD | `supabase_setup.sql` idempotente (se puede ejecutar entero varias veces sin borrar datos) |
 | Almacenamiento | bucket `assets` (imágenes, MP3 ≤ 5 MB, JSON de config en `assets/games/`) |
-| Última versión publicada | 2026.11.29-b (portada con QUIZ + interruptores ENCENDER / APAGAR), publicada el 29-nov |
+| Última versión publicada | 2026.12.03-a (QUIZ: equipos, capitán con PIN, votación, rasca de bienvenida, clasificación de la noche, casilla de novedades), publicada el 3-dic |
 
 `sw.js` pide siempre la página al servidor.
 
@@ -38,6 +38,7 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 - `lanzamiento-quiz` → lo publicado el 29-nov (ya en `main`).
 - `diseno-backstage` → diseño Backstage + avatares + `disenos/` (imágenes ChatGPT con prompt) + `_preparacion/` (scripts y SQL).
 - `portada-concierto-quiz` → 2026.11.26-a (portada con cartel del día + botón QUIZ). **Ya unida en `diseno-backstage` (2026.11.29-a)**; esta rama queda obsoleta.
+- `quiz-equipos` → 2026.12.03-a (QUIZ con equipos), publicada en `main` el 3-dic.
 - `quiz-maqueta` → `maquetas/quiz.html` (maqueta, no es la app).
 - `prueba-permiso` → resto de prueba, borrar (lo hace Javi).
 
