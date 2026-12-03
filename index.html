@@ -501,7 +501,7 @@ body.thNew{background:radial-gradient(120% 55% at 50% 0%,#3a2a0c 0%,#17120a 42%,
 </main><div id="toast" role="status"></div><p class="ver" id="ver"></p>
 <script>
 /* ============ Configuración ============ */
-var CFG=(window.LB_CONFIG&&window.LB_CONFIG.url&&window.LB_CONFIG.key)?window.LB_CONFIG:{url:'https://nebbbnqemzzaogonnuyz.supabase.co',key:'sb_publishable_-HVZwx5A2RfBTJOwCh6xZg_t26k0tTM'},VERSION='2026.12.03-a';
+var CFG=(window.LB_CONFIG&&window.LB_CONFIG.url&&window.LB_CONFIG.key)?window.LB_CONFIG:{url:'https://nebbbnqemzzaogonnuyz.supabase.co',key:'sb_publishable_-HVZwx5A2RfBTJOwCh6xZg_t26k0tTM'},VERSION='2026.12.03-b';
 var SB_URLS=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
 var JSQR_URLS=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
 var QRGEN_URLS=['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'];
@@ -2328,7 +2328,7 @@ function qzAdd(){var d=$('qzDate').value,h=$('qzTime').value,ti=$('qzTitle').val
   return qzSave(l,'Día de quiz añadido.')}).then(function(){$('qzTitle').value='';$('qzLink').value=''})}
 function qzDel(id){qzLoad(true).then(function(l){return qzSave(l.filter(function(q){return q.id!==id}),'Día de quiz quitado.')})}
 
-/* ============ QUIZ · EQUIPOS EN EL PASAPORTE (2026.12.03-a) ============ */
+/* ============ QUIZ · EQUIPOS EN EL PASAPORTE (2026.12.03-b) ============ */
 /* Se juega en QuizGalicia; el pasaporte organiza los equipos, el capitán del día, su PIN,
    el rasca de bienvenida y enseña la clasificación de la noche (puente «quizgal»). */
 GKIND.welcome='Rasca de bienvenida';GICON.welcome='🎟';
@@ -2375,7 +2375,7 @@ function qhRender(){var s=QS||{},t=s.team,q=QZSEL,h='';
  if(q)h+='<p class="qhSub">'+esc(q.title||'Quiz de La Burbuja')+' · '+(qzIsToday(q)?(qzStarted(q)?'en marcha desde las ':'empieza a las ')+esc(q.time):'resultados de anoche')+'</p>';
  var w=s.my_welcome;
  if(w&&!w.revealed)h+='<button class="qhWel" onclick="qhScratch()">🎟 ¡TIENES UN RASCA Y GANA DE BIENVENIDA!<small>Toca para rascarlo</small></button>';
- else if(w&&(w.prize_kind==='prize'||w.prize_kind==='consolation'))h+='<div class="qhBox qhPrize"><p class="qhPz">🎁 '+esc(w.prize)+'</p><p class="small">Tu premio de bienvenida. Enseña este código en la barra para recogerlo (vale hasta que termine el quiz).</p><div id="qhQR" class="qhQR"></div></div>';
+ else if(w&&w.prize_kind==='prize')h+='<div class="qhBox qhPrize"><p class="qhPz">🎁 '+esc(w.prize)+'</p><p class="small">Tu premio de bienvenida. Enseña este código en la barra para recogerlo (vale hasta que termine el quiz).</p><div id="qhQR" class="qhQR"></div></div>';
  (s.invited||[]).forEach(function(x){h+='<div class="qhBox qhInv"><p>📩 Te han invitado al equipo <b>'+esc(x.name)+'</b> ('+x.members+' '+(x.members===1?'persona':'personas')+')</p><div class="qhRow2"><button data-acc="'+esc(x.id)+'" data-n="'+esc(x.name)+'">ENTRAR</button><button class="secondary" data-dec="'+esc(x.id)+'">NO, GRACIAS</button></div></div>'});
  h+=t?qhTeamHtml(s,t):qhNoTeamHtml(s);
  if(!t)h+='<div id="qhRes" class="qhRes"></div>';
@@ -2445,7 +2445,7 @@ $('quizHub').addEventListener('click',function(ev){var b=ev.target.closest('butt
 function qhScratch(){var w=QS&&QS.my_welcome;if(w)openScratch(w)}
 function qhAutoWelcome(){var w=QS&&QS.my_welcome;if(!w||w.revealed||QWELA[w.id]||$('scratchOv').style.display==='flex')return;QWELA[w.id]=1;setTimeout(function(){if(CUR==='quizHub')openScratch(w)},400)}
 (function(){var o=openScratch;openScratch=function(c){var k=document.querySelector('#scratchOv .scK');if(k)k.textContent=c&&c.kind==='welcome'?'🎟 RASCA DE BIENVENIDA':'🎟 SELLO SORPRESA';o(c);
-  if(c&&c.kind==='welcome'&&c.revealed&&c.prize_kind!=='none')$('scHint').textContent='Enseña el código de la pantalla del quiz en la barra para recoger tu premio. Vale hasta que termine el quiz.'}})();
+  if(c&&c.kind==='welcome'&&c.revealed)$('scHint').textContent=c.prize_kind==='prize'?'Enseña el código de la pantalla del quiz en la barra para recoger tu premio. Vale hasta que termine el quiz.':''}})();
 (function(){var c=closeScratch;closeScratch=function(){var k=SC_CARD;c();if(CUR==='quizHub'&&k&&k.kind==='welcome')qhLoad(true)}})();
 function qhQR(){var box=$('qhQR');if(!box)return;if(!MYC||!MYC.qr_token){syncMine().then(function(){if(MYC&&MYC.qr_token&&$('qhQR'))qhQR()}).catch(function(){});return}
  loadLib(QRGEN_URLS,function(){return typeof window.qrcode==='function'}).then(function(){var q=window.qrcode(0,'M');q.addData(QR_PREFIX+MYC.qr_token);q.make();var n=q.getModuleCount(),d='';
