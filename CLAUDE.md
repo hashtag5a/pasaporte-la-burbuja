@@ -27,7 +27,7 @@ Resumen completo y vivo: doc «Pasaporte La Burbuja · Resumen de traspaso para 
 | Archivos app | `index.html` + `config.js` + manifiestos + `sw.js` + 4 iconos (+ `politica-privacidad.pdf` cuando exista) |
 | BD | `supabase_setup.sql` idempotente (se puede ejecutar entero varias veces sin borrar datos) |
 | Almacenamiento | bucket `assets` (imágenes, MP3 ≤ 5 MB, JSON de config en `assets/games/`) |
-| Última versión publicada | 2026.12.03-a (QUIZ: equipos, capitán con PIN, votación, rasca de bienvenida, clasificación de la noche, casilla de novedades), publicada el 3-dic |
+| Última versión publicada | 2026.12.03-c (QUIZ con equipos; sin tele: el equipo ve las preguntas con «VER LAS PREGUNTAS» → quizgal.es/local/burbuja/tv; rasca sin premio sin QR), publicada el 3-dic |
 
 `sw.js` pide siempre la página al servidor.
 
