@@ -501,7 +501,7 @@ body.thNew{background:radial-gradient(120% 55% at 50% 0%,#3a2a0c 0%,#17120a 42%,
 </main><div id="toast" role="status"></div><p class="ver" id="ver"></p>
 <script>
 /* ============ Configuración ============ */
-var CFG=(window.LB_CONFIG&&window.LB_CONFIG.url&&window.LB_CONFIG.key)?window.LB_CONFIG:{url:'https://nebbbnqemzzaogonnuyz.supabase.co',key:'sb_publishable_-HVZwx5A2RfBTJOwCh6xZg_t26k0tTM'},VERSION='2026.12.03-b';
+var CFG=(window.LB_CONFIG&&window.LB_CONFIG.url&&window.LB_CONFIG.key)?window.LB_CONFIG:{url:'https://nebbbnqemzzaogonnuyz.supabase.co',key:'sb_publishable_-HVZwx5A2RfBTJOwCh6xZg_t26k0tTM'},VERSION='2026.12.03-c';
 var SB_URLS=['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'];
 var JSQR_URLS=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
 var QRGEN_URLS=['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js','https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'];
@@ -2328,7 +2328,7 @@ function qzAdd(){var d=$('qzDate').value,h=$('qzTime').value,ti=$('qzTitle').val
   return qzSave(l,'Día de quiz añadido.')}).then(function(){$('qzTitle').value='';$('qzLink').value=''})}
 function qzDel(id){qzLoad(true).then(function(l){return qzSave(l.filter(function(q){return q.id!==id}),'Día de quiz quitado.')})}
 
-/* ============ QUIZ · EQUIPOS EN EL PASAPORTE (2026.12.03-b) ============ */
+/* ============ QUIZ · EQUIPOS EN EL PASAPORTE (2026.12.03-c) ============ */
 /* Se juega en QuizGalicia; el pasaporte organiza los equipos, el capitán del día, su PIN,
    el rasca de bienvenida y enseña la clasificación de la noche (puente «quizgal»). */
 GKIND.welcome='Rasca de bienvenida';GICON.welcome='🎟';
@@ -2356,6 +2356,8 @@ function qzIni(n){n=String(n||'?').replace(/[^\wÀ-ÿ ]/g,' ').trim().split(/\s+
 function qzCol(k){var h=0;k=String(k||'');for(var i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))%360;return 'hsl('+h+',55%,42%)'}
 function qhLink(){var q=QZSEL||qzNear()[0]||{};return (q.link&&/^https:\/\//i.test(q.link))?q.link:QZ_DEF_LINK}
 function qhPlayUrl(name){var b=qhLink();if(/[?&]equipo=/.test(b))return b;return b+(b.indexOf('?')>-1?'&':'?')+'equipo='+encodeURIComponent(name)}
+function qhTvUrl(){var m=/^(https:\/\/[^\/]+)\/local\/([^\/?#]+)/i.exec(qhLink());return m?m[1]+'/local/'+m[2]+'/tv':QZ_DEF_LINK+'/tv'}
+function qhTv(){window.open(qhTvUrl(),'_blank','noopener')}
 function qhBusy(){var a=document.activeElement;if(a&&a.tagName==='INPUT'&&a.type!=='checkbox'&&a.closest&&a.closest('#quizHub'))return true;
  return [].some.call(document.querySelectorAll('#qhBody input[type=text],#qhBody input[type=email],#qhBody input:not([type])'),function(x){return x.value.trim()!==''})}
 
@@ -2395,8 +2397,8 @@ function qhNoTeamHtml(s){var h='',wl=s.welcome;
  return h}
 function qhTeamHtml(s,t){var h='';
  h+='<div class="qhTeam"><p class="qhTn">'+esc(t.name)+'</p><p class="qhTs">'+t.members.length+' en el equipo · '+t.present+' hoy aquí'+(t.is_admin?' · eres el administrador':'')+'</p></div>';
- if(t.i_am_captain)h+='<div class="qhCap"><p class="qhCapT">👑 HOY ERES EL CAPITÁN</p><p class="qhCapS">Tú respondes por el equipo desde tu móvil. Las preguntas salen en la tele.</p><p class="qhPinL">PIN DEL EQUIPO</p><p class="qhPin">'+esc(t.pin||'—')+'</p><button class="qhGo" onclick="qhPlay()">RESPONDER EN QUIZGALICIA</button><p class="qhCapS">Allí el nombre del equipo ya sale escrito: solo pon el PIN.</p></div>';
- else h+='<div class="qhBox"><p style="margin:0">👑 Capitán de hoy: <b>'+esc(t.captain_name||'todavía nadie')+'</b></p><p class="small" style="margin-bottom:0">Durante la partida responde solo el capitán. Tú sigue las preguntas en la tele 📺 y ayuda a tu equipo.</p></div>';
+ if(t.i_am_captain)h+='<div class="qhCap"><p class="qhCapT">👑 HOY ERES EL CAPITÁN</p><p class="qhCapS">Tú respondes por el equipo: la pregunta y las opciones te salen en tu móvil.</p><p class="qhPinL">PIN DEL EQUIPO</p><p class="qhPin">'+esc(t.pin||'—')+'</p><button class="qhGo" onclick="qhPlay()">RESPONDER EN QUIZGALICIA</button><p class="qhCapS">Allí el nombre del equipo ya sale escrito: solo pon el PIN.</p></div>';
+ else h+='<div class="qhBox"><p style="margin:0">👑 Capitán de hoy: <b>'+esc(t.captain_name||'todavía nadie')+'</b></p><p class="small">Durante la partida responde solo el capitán. Tú sigue las preguntas en tu móvil y ayuda a tu equipo.</p><button class="qhGo" onclick="qhTv()">📱 VER LAS PREGUNTAS</button></div>';
  h+='<div id="qhRes" class="qhRes"></div>';
  h+='<p class="qhSec">EL EQUIPO</p><p class="small qhHelp">'+(t.can_manage?'Toca a alguien para hacerle capitán: verá el PIN y responderá él.':'¿Cambiar de capitán? Toca a quien quieres. Cambia cuando le vota más de la mitad de los que estáis hoy ('+t.present+').')+'</p><div class="qhMem">';
  (t.members||[]).forEach(function(m){h+='<button class="qhM'+(m.captain?' cap':'')+(t.my_vote===m.key?' voted':'')+(m.present?'':' away')+'" data-k="'+esc(m.key)+'" data-n="'+esc(m.name)+'"><span class="qhAv" style="background:'+qzCol(m.key)+'">'+esc(qzIni(m.name))+(m.captain?'<i>👑</i>':'')+'</span><b>'+esc(m.name)+(m.me?' (tú)':'')+'</b><small>'+(m.present?'hoy aquí':'no ha entrado hoy')+(m.votes?' · '+m.votes+' voto'+(m.votes>1?'s':''):'')+(t.my_vote===m.key?' · tu voto':'')+'</small></button>'});
